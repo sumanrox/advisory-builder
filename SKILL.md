@@ -264,7 +264,9 @@ its input JSON (`*.input.json`) so you can see the payload → PDF mapping. Matc
 - **Write for both a tech and a non-tech reader.** The one page must stand alone: plain-
   language impact (what the attacker gains and how), the *exact* fixed build and **which**
   update applies it, how to check the installed version, concrete detection (query/ports),
-  PoC/KEV status, and any genuinely-applicable reporting obligation. When CERT-In defers to a
+  PoC/KEV status, the **NVD publication date** of the CVE(s) (subtitle for one/few, `sources`
+  line for many; "not yet in NVD (vendor-published <date>)" if unlisted), and any
+  genuinely-applicable reporting obligation. When CERT-In defers to a
   vendor (roll-up), pull these specifics from primary sources and label them supplemental.
   See `references/technical-editorial-guidelines.md` → "Full context for every reader".
 - **No AI slop.** Write every gist in plain, human prose: no staging ("not X but Y", dramatic

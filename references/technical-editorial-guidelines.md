@@ -56,6 +56,12 @@ The bar: a security reader should not be able to tell the gist was machine-draft
   Pattern: `Git: Six Vulnerabilities incl. RCE: Advisory`. Reflect the real advisory.
 - **Subtitle**: one dense line:
   `CERT-In <ID> (<Severity>), <pub date> | <product + key release>, <vendor fix date> | <N> CVEs`.
+- **Always state the NVD publication date** of the CVE(s). It is the freshness signal the
+  recency gate is built on, so the reader can see the advisory is timely. Put it in the
+  subtitle for a single or few CVEs (`… | NVD published <YYYY-MM-DD>`), or in the `sources`
+  line for a large multi-CVE set. Use the authoritative NVD `published` date (cross-check the
+  CNA `datePublished`); if the CVE is not yet in NVD, say so plainly (e.g. `not yet in NVD
+  (vendor-published <date>)`) rather than omitting it.
 
 ## Banner (three fixed-colour segments)
 
