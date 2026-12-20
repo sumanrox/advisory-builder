@@ -18,7 +18,8 @@
         "Affected / fix",
         "For protection against both flaws upgrade to 8.0.3, 7.6.9, 7.4.12 or 7.2.13 or later in the applicable branch. For exact ranges and Cloud differences consult both Fortinet bulletins."
       ]
-    ]
+    ],
+    "note": "Ranges and mitigations depend on product, deployment and branch; verify the linked primary advisory."
   },
   "cves": {
     "heading": "Vulnerabilities",
@@ -38,15 +39,31 @@
     ]
   },
   "actions": {
-    "heading": "Recommended Actions",
+    "heading": "Technical Analysis and Response",
     "columns": [
       "Priority",
       "Action"
     ],
     "rows": [
       [
-        "Now",
+        "Immediate",
         "Restrict administrative access per Fortinet guidance; investigate unexpected admins and listed indicators. If compromised, follow Fortinet recovery guidance and rotate managed-device credentials."
+      ],
+      [
+        "Auth bypass",
+        "CWE-287: crafted HTTP/HTTPS requests bypass admin-interface authentication. Fortinet confirms exploitation on FortiManager. Affected: 8.0.1-8.0.2 and 7.6.8, including Cloud variants."
+      ],
+      [
+        "Traversal",
+        "CWE-22: path traversal in clusterd allows unauthenticated code or command execution via crafted packets. Affected start versions vary between appliance and Cloud; check FG-IR-26-295."
+      ],
+      [
+        "Detection",
+        "Fortinet reports malicious admin account a and /tmp/a_auth_keys.bak as indicators; legitimate admin names can produce similar backup files. Review admin accounts, logs and configuration changes."
+      ],
+      [
+        "Recovery",
+        "Restrict management access and follow Fortinet recovery guidance. If compromised, verify managed-device configuration and urgently rotate managed-device credentials."
       ]
     ]
   },

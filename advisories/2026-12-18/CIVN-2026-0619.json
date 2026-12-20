@@ -18,7 +18,8 @@
         "Affected / fix",
         "Wireshark 5.0.0 and 4.6.0 through 4.6.10: upgrade to 5.0.1 or 4.6.11, respectively, or later. CERT-In says versions prior to 5.0.1; vendor bulletins specify these affected ranges."
       ]
-    ]
+    ],
+    "note": "Ranges and mitigations depend on product, deployment and branch; verify the linked primary advisory."
   },
   "cves": {
     "heading": "Vulnerabilities",
@@ -98,15 +99,27 @@
     ]
   },
   "actions": {
-    "heading": "Recommended Actions",
+    "heading": "Technical Analysis and Response",
     "columns": [
       "Priority",
       "Action"
     ],
     "rows": [
       [
-        "Now",
+        "Immediate",
         "Check Help > About Wireshark or wireshark --version. Upgrade installations and packaged copies. Avoid previewing untrusted exported objects; inspect untrusted captures in an isolated environment."
+      ],
+      [
+        "Attack surfaces",
+        "Dissectors process captured network traffic and trace files. CVE-2026-152831 requires the user to preview an exported object; CVE-2026-153957 concerns Windows NTLM credentials."
+      ],
+      [
+        "Detection",
+        "Inventory Wireshark and TShark versions, including packaged copies. Investigate process crashes, hangs and unexpected outbound authentication after opening captures."
+      ],
+      [
+        "Source distinction",
+        "CERT-In says prior to 5.0.1; the referenced Wireshark bulletins specify 5.0.0 and 4.6.0 through 4.6.10. Vendor bulletin 152 supplies the missing CVE-2026-152843 detail."
       ]
     ]
   },

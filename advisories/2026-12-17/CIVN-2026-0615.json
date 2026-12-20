@@ -18,7 +18,8 @@
         "Affected / fix",
         "Image::ExifTool 13.20 through versions before 13.68 are affected. Upgrade to 13.68 or later, including bundled copies in applications and containers."
       ]
-    ]
+    ],
+    "note": "Ranges and mitigations depend on product, deployment and branch; verify the linked primary advisory."
   },
   "cves": {
     "heading": "Vulnerabilities",
@@ -34,15 +35,31 @@
     ]
   },
   "actions": {
-    "heading": "Recommended Actions",
+    "heading": "Technical Analysis and Response",
     "columns": [
       "Priority",
       "Action"
     ],
     "rows": [
       [
-        "Now",
+        "Immediate",
         "Check exiftool -ver and update bundled installations. Restrict untrusted file processing and isolate workers until upgraded. Review GitLab guidance if it uses an embedded ExifTool."
+      ],
+      [
+        "Component",
+        "Image::ExifTool GetValue and SetNewValuesFromFile handle structured JSON metadata. A hash value can cause a ValueConv string to be evaluated as Perl (CWE-95)."
+      ],
+      [
+        "Reachability",
+        "Attacker-controlled image or JSON input is dangerous when tags are copied or metadata is read with Struct enabled. Code runs as the processing user, not automatically as root."
+      ],
+      [
+        "Detection",
+        "Run exiftool -ver and check embedded copies and processing workers. Review unexpected processes spawned by metadata-processing services and preserve suspicious files."
+      ],
+      [
+        "Fix",
+        "Install Image-ExifTool 13.68 or later. ExifTool 13.68 is a production security release; verify downstream packages and bundled applications separately."
       ]
     ]
   },

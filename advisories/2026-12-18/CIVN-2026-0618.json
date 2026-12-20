@@ -18,7 +18,8 @@
         "Affected / fix",
         "9.2.x, 9.3.x, 9.4.x: confirm patch BNSF-40690. For 9.1.x and earlier no patch is offered: upgrade to 9.4.0.033 and confirm the patch."
       ]
-    ]
+    ],
+    "note": "Ranges and mitigations depend on product, deployment and branch; verify the linked primary advisory."
   },
   "cves": {
     "heading": "Vulnerabilities",
@@ -34,15 +35,31 @@
     ]
   },
   "actions": {
-    "heading": "Recommended Actions",
+    "heading": "Technical Analysis and Response",
     "columns": [
       "Priority",
       "Action"
     ],
     "rows": [
       [
-        "Now",
+        "Immediate",
         "Restrict the web interface to trusted networks. Verify the automatically deployed patch and apply manually if absent. Inspect Barracuda indicators and contact support if compromise is suspected; patching does not remove persistence."
+      ],
+      [
+        "Attack chain",
+        "Crafted mail metadata must enter a log; a reachable unauthenticated web endpoint processes the entry and executes OS commands with web-service privileges (CWE-306 and CWE-78)."
+      ],
+      [
+        "Scoring",
+        "CNA CVSS 4.0 9.2: AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N. CISA KEV added 17 Dec."
+      ],
+      [
+        "Detection",
+        "Barracuda lists indicators including 58.241.7.174 and 45.76.52.198. Check web access, unexpected persistent files and deleted logs; indicators alone do not establish compromise."
+      ],
+      [
+        "Recovery",
+        "Barracuda observed root access, persistent malicious files and log removal. A patch does not remove existing changes; preserve evidence and contact Barracuda support."
       ]
     ]
   },

@@ -18,7 +18,8 @@
         "Affected / fix",
         "21.0.x before 21.0.0.2; 17.5.x before 17.5.1.6; 17.1.x before 17.1.3.2; 16.1.0 through 16.1.6. Upgrade 16.1.x to a supported non-vulnerable branch."
       ]
-    ]
+    ],
+    "note": "Ranges and mitigations depend on product, deployment and branch; verify the linked primary advisory."
   },
   "cves": {
     "heading": "Vulnerabilities",
@@ -34,15 +35,31 @@
     ]
   },
   "actions": {
-    "heading": "Recommended Actions",
+    "heading": "Technical Analysis and Response",
     "columns": [
       "Priority",
       "Action"
     ],
     "rows": [
       [
-        "Now",
+        "Immediate",
         "Restrict management interface access to trusted administrators; investigate unexpected privileged configuration changes. F5 recommends additional hotfixes for 17.5.1.6 and 17.1.3.2; check its bulletin."
+      ],
+      [
+        "Component",
+        "iControl REST on the management port or self IP; no data-plane exposure. CWE-648, incorrect use of privileged APIs."
+      ],
+      [
+        "Access",
+        "Authenticated network user with Manager role or higher creates configuration objects that execute commands; can cross the Appliance mode boundary."
+      ],
+      [
+        "Scoring",
+        "F5 CVSS 3.1: Appliance mode 9.1 (AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H); standard mode 7.2 (S:U). CISA KEV added 16 Dec."
+      ],
+      [
+        "Investigate",
+        "Review management API audit records, newly created configuration objects and privileged accounts; preserve evidence before changes."
       ]
     ]
   },

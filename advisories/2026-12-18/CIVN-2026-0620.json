@@ -18,7 +18,8 @@
         "Affected / fix",
         "kube-controller-manager 1.37.0-1.37.3, 1.36.0-1.36.7 and <=1.35.11: update to 1.37.4, 1.36.8 or 1.35.12. client-go: update to 0.37.4, 0.36.8 or 0.35.12. Unsupported older versions are affected."
       ]
-    ]
+    ],
+    "note": "Ranges and mitigations depend on product, deployment and branch; verify the linked primary advisory."
   },
   "cves": {
     "heading": "Vulnerabilities",
@@ -34,15 +35,35 @@
     ]
   },
   "actions": {
-    "heading": "Recommended Actions",
+    "heading": "Technical Analysis and Response",
     "columns": [
       "Priority",
       "Action"
     ],
     "rows": [
       [
-        "Now",
+        "Immediate",
         "Review the upstream admission-policy mitigations if patching is delayed. Audit unusual owner references and proxy access; rotate exposed credentials and investigate potential cluster access."
+      ],
+      [
+        "Component",
+        "CWE-918: client-go metadata client constructs API requests using user-influenced owner-reference names."
+      ],
+      [
+        "Attack chain",
+        "A principal able to create resources and control Services, Pods or Nodes can redirect the garbage collector lookup through pods/proxy, services/proxy or nodes/proxy and obtain its token."
+      ],
+      [
+        "Privileges",
+        "Garbage collector can get, list, watch, update, patch and delete cluster resources, including Secrets. CVSS 3.1 8.8: AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H."
+      ],
+      [
+        "Detection",
+        "Review API audit logs for garbage-collector proxy requests and ownerReferences names containing / or %, or equal to . or ... Treat these as investigation leads."
+      ],
+      [
+        "Mitigation",
+        "Kubernetes offers admission policies rejecting invalid owner-reference names or denying collector proxy requests. Test the former in Audit/Warn before Deny; include subresources."
       ]
     ]
   },

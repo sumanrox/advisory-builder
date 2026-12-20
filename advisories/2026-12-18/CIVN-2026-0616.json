@@ -18,7 +18,8 @@
         "Affected / fix",
         "8.0.2-8.0.5: upgrade to 8.0.6; 7.6.5-7.6.9: 7.6.10; 7.4.10-7.4.13: 7.4.14; 7.2.12: 7.2.13 or later in the relevant branch."
       ]
-    ]
+    ],
+    "note": "Ranges and mitigations depend on product, deployment and branch; verify the linked primary advisory."
   },
   "cves": {
     "heading": "Vulnerabilities",
@@ -34,15 +35,31 @@
     ]
   },
   "actions": {
-    "heading": "Recommended Actions",
+    "heading": "Technical Analysis and Response",
     "columns": [
       "Priority",
       "Action"
     ],
     "rows": [
       [
-        "Now",
+        "Immediate",
         "Until patched, disable HTTP/HTTPS on internet-facing management interfaces as Fortinet recommends. Review administrator accounts, configuration changes and vendor indicators; investigate suspicious access."
+      ],
+      [
+        "Component",
+        "CWE-22 path traversal in the FortiWeb GUI. An unauthenticated remote attacker can send requests as an administrator."
+      ],
+      [
+        "Scoring",
+        "CNA CVSS 3.1 9.8: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H. Fortinet reports active exploitation; CISA KEV added 16 Dec."
+      ],
+      [
+        "Detection",
+        "Review management access and administrative account changes. Fortinet lists indicators including 23.165.56.137 and 45.148.124.127; indicators are leads, not proof."
+      ],
+      [
+        "Containment",
+        "Fortinet advises disabling HTTP/HTTPS on internet-facing interfaces until upgraded. Assess operational impact and retain necessary trusted administrative access."
       ]
     ]
   },

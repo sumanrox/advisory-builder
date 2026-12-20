@@ -18,7 +18,8 @@
         "Affected / fix",
         "Node.js 26.x before 26.15.1: upgrade to 26.15.1 or later. Node.js 27 alpha through 27.0.0-alpha.0.3.0: upgrade to 27.0.0-alpha.0.4.0. Node.js 22 and 24 are unaffected."
       ]
-    ]
+    ],
+    "note": "Ranges and mitigations depend on product, deployment and branch; verify the linked primary advisory."
   },
   "cves": {
     "heading": "Vulnerabilities",
@@ -34,15 +35,31 @@
     ]
   },
   "actions": {
-    "heading": "Recommended Actions",
+    "heading": "Technical Analysis and Response",
     "columns": [
       "Priority",
       "Action"
     ],
     "rows": [
       [
-        "Now",
+        "Immediate",
         "Run node --version, update runtimes and container images, then restart all Node.js processes. A reverse proxy is not a complete mitigation; monitor for anomalous crashes."
+      ],
+      [
+        "Component",
+        "V8 JSON parser use-after-free (CWE-416). Malformed nested input throws SyntaxError but can leave corrupted memory; try/catch does not remediate."
+      ],
+      [
+        "Reachability",
+        "Untrusted JSON must reach JSON.parse or a framework parser. The demonstrated RCE needed response-size control, a specific binary and a direct connection; other exploit paths may exist."
+      ],
+      [
+        "Scoring",
+        "OpenJS CNA CVSS 3.0 9.8: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H. Node.js reproduced code execution; CISA reported no exploitation in its 17 Dec assessment."
+      ],
+      [
+        "Detection",
+        "Check runtime versions, rebuild images and restart processes; inspect crash telemetry and malformed JSON requests. A reverse proxy does not prevent all impacts."
       ]
     ]
   },
