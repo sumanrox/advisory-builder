@@ -1,0 +1,60 @@
+{
+  "title": "FortiManager and FortiAnalyzer: Security Advisory",
+  "subtitle": "CIVN-2026-0614 | 2026-12-17 | 2 CVEs",
+  "banner": {
+    "severity": "CRITICAL",
+    "risk": "EXPLOITED; PRE-AUTH CODE",
+    "fix": "Upgrade affected branches"
+  },
+  "gist": "Two flaws affect FortiManager and FortiAnalyzer, including Cloud variants. Fortinet confirms CVE-2026-147577 exploitation in FortiManager. Affected version ranges differ by CVE and product; CERT-In lists broader ranges than the vendor.",
+  "versions": {
+    "heading": "Affected Versions and Fixes",
+    "columns": [
+      "Scope",
+      "Versions and remediation"
+    ],
+    "rows": [
+      [
+        "Affected / fix",
+        "For protection against both flaws upgrade to 8.0.3, 7.6.9, 7.4.12 or 7.2.13 or later in the applicable branch. For exact ranges and Cloud differences consult both Fortinet bulletins."
+      ]
+    ]
+  },
+  "cves": {
+    "heading": "Vulnerabilities",
+    "columns": [
+      "CVE",
+      "Details"
+    ],
+    "rows": [
+      [
+        "CVE-2026-147577",
+        "Admin-interface authentication bypass; unauthenticated code or commands. Vendor affected: 8.0.1-8.0.2 and 7.6.8; 7.4/7.2 not affected by this CVE."
+      ],
+      [
+        "CVE-2026-149137",
+        "clusterd path traversal; unauthenticated code or commands via crafted packets. Product and Cloud starting versions differ."
+      ]
+    ]
+  },
+  "actions": {
+    "heading": "Recommended Actions",
+    "columns": [
+      "Priority",
+      "Action"
+    ],
+    "rows": [
+      [
+        "Now",
+        "Restrict administrative access per Fortinet guidance; investigate unexpected admins and listed indicators. If compromised, follow Fortinet recovery guidance and rotate managed-device credentials."
+      ]
+    ]
+  },
+  "references": "[CERT-In CIVN-2026-0614](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES01&VLCODE=CIVN-2026-0614); [vendor / primary](https://fortiguard.fortinet.com/psirt/FG-IR-26-290). [Second Fortinet advisory](https://fortiguard.fortinet.com/psirt/FG-IR-26-295).",
+  "sources": "Prepared independently from CERT-In and the cited primary source. Verify vendor guidance for your deployment.",
+  "footer": {
+    "doc_title": "FortiManager and FortiAnalyzer",
+    "ref": "CIVN-2026-0614",
+    "date": "20 Dec 2026"
+  }
+}

@@ -25,6 +25,13 @@ never break.
 - **You derive everything else** — title, CVEs, severity, versions, scores, descriptions,
   references — from the source and primary research. Do **not** ask the user for them.
 
+## GitHub output organization
+
+When saving advisory deliverables in this repository, put them in a date-based folder:
+`advisories/YYYY-MM-DD/`, using the source advisory or article's publication date. Keep
+related PDF and supporting files together in that folder. If the source date is unavailable,
+use the preparation date and make that distinction clear in the advisory.
+
 ## The loop (do these in order)
 
 1. **Classify & dedup.** Identify the source type (CERT-In / vendor / GHSA / bare CVE /

@@ -1,0 +1,56 @@
+{
+  "title": "Kubernetes controller manager: Security Advisory",
+  "subtitle": "CIVN-2026-0620 | 2026-12-18 | 1 CVE",
+  "banner": {
+    "severity": "CRITICAL",
+    "risk": "TOKEN DISCLOSURE VIA SSRF",
+    "fix": "Update controllers and client-go"
+  },
+  "gist": "An authenticated user able to create resources and control Services, Pods or Nodes can potentially redirect garbage-collector requests and obtain its service-account token, which has broad cluster permissions. Kubernetes rates this CVSS 3.1 8.8; CERT-In rates it Critical.",
+  "versions": {
+    "heading": "Affected Versions and Fixes",
+    "columns": [
+      "Scope",
+      "Versions and remediation"
+    ],
+    "rows": [
+      [
+        "Affected / fix",
+        "kube-controller-manager 1.37.0-1.37.3, 1.36.0-1.36.7 and <=1.35.11: update to 1.37.4, 1.36.8 or 1.35.12. client-go: update to 0.37.4, 0.36.8 or 0.35.12. Unsupported older versions are affected."
+      ]
+    ]
+  },
+  "cves": {
+    "heading": "Vulnerabilities",
+    "columns": [
+      "CVE",
+      "Details"
+    ],
+    "rows": [
+      [
+        "CVE-2026-126533",
+        "Crafted owner references can disclose the garbage collector token. Kubernetes lists client-go 0.35.12 as fixed, unlike the CERT-In affected range."
+      ]
+    ]
+  },
+  "actions": {
+    "heading": "Recommended Actions",
+    "columns": [
+      "Priority",
+      "Action"
+    ],
+    "rows": [
+      [
+        "Now",
+        "Review the upstream admission-policy mitigations if patching is delayed. Audit unusual owner references and proxy access; rotate exposed credentials and investigate potential cluster access."
+      ]
+    ]
+  },
+  "references": "[CERT-In CIVN-2026-0620](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES01&VLCODE=CIVN-2026-0620); [vendor / primary](https://github.com/kubernetes/kubernetes/issues/144790).",
+  "sources": "Prepared independently from CERT-In and the cited primary source. Verify vendor guidance for your deployment.",
+  "footer": {
+    "doc_title": "Kubernetes controller manager",
+    "ref": "CIVN-2026-0620",
+    "date": "20 Dec 2026"
+  }
+}

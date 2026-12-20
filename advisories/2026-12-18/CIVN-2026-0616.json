@@ -1,0 +1,56 @@
+{
+  "title": "Fortinet FortiWeb: Security Advisory",
+  "subtitle": "CIVN-2026-0616 | 2026-12-18 | 1 CVE",
+  "banner": {
+    "severity": "CRITICAL",
+    "risk": "EXPLOITED; ADMIN BYPASS",
+    "fix": "Upgrade affected branch"
+  },
+  "gist": "An unauthenticated remote attacker can bypass GUI authentication and send administrative requests. Fortinet reports active exploitation and publishes indicators. The CNA reports CVSS 3.1 9.8. Management access is the exposed surface.",
+  "versions": {
+    "heading": "Affected Versions and Fixes",
+    "columns": [
+      "Scope",
+      "Versions and remediation"
+    ],
+    "rows": [
+      [
+        "Affected / fix",
+        "8.0.2-8.0.5: upgrade to 8.0.6; 7.6.5-7.6.9: 7.6.10; 7.4.10-7.4.13: 7.4.14; 7.2.12: 7.2.13 or later in the relevant branch."
+      ]
+    ]
+  },
+  "cves": {
+    "heading": "Vulnerabilities",
+    "columns": [
+      "CVE",
+      "Details"
+    ],
+    "rows": [
+      [
+        "CVE-2026-142383",
+        "GUI path traversal enables unauthenticated administrative requests."
+      ]
+    ]
+  },
+  "actions": {
+    "heading": "Recommended Actions",
+    "columns": [
+      "Priority",
+      "Action"
+    ],
+    "rows": [
+      [
+        "Now",
+        "Until patched, disable HTTP/HTTPS on internet-facing management interfaces as Fortinet recommends. Review administrator accounts, configuration changes and vendor indicators; investigate suspicious access."
+      ]
+    ]
+  },
+  "references": "[CERT-In CIVN-2026-0616](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES01&VLCODE=CIVN-2026-0616); [vendor / primary](https://fortiguard.fortinet.com/psirt/FG-IR-26-280).",
+  "sources": "Prepared independently from CERT-In and the cited primary source. Verify vendor guidance for your deployment.",
+  "footer": {
+    "doc_title": "Fortinet FortiWeb",
+    "ref": "CIVN-2026-0616",
+    "date": "20 Dec 2026"
+  }
+}

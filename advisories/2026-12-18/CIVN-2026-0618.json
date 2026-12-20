@@ -1,0 +1,56 @@
+{
+  "title": "Barracuda Email Security Gateway: Security Advisory",
+  "subtitle": "CIVN-2026-0618 | 2026-12-18 | 1 CVE",
+  "banner": {
+    "severity": "CRITICAL",
+    "risk": "EXPLOITED; PRE-AUTH ROOT",
+    "fix": "Verify BNSF-40690"
+  },
+  "gist": "Barracuda confirms exploitation on a limited number of ESG appliances. An unauthenticated attacker who can reach the web interface can inject data into logs and trigger command execution; investigated attacks obtained root and persistence. CVSS 9.2 per Barracuda.",
+  "versions": {
+    "heading": "Affected Versions and Fixes",
+    "columns": [
+      "Scope",
+      "Versions and remediation"
+    ],
+    "rows": [
+      [
+        "Affected / fix",
+        "9.2.x, 9.3.x, 9.4.x: confirm patch BNSF-40690. For 9.1.x and earlier no patch is offered: upgrade to 9.4.0.033 and confirm the patch."
+      ]
+    ]
+  },
+  "cves": {
+    "heading": "Vulnerabilities",
+    "columns": [
+      "CVE",
+      "Details"
+    ],
+    "rows": [
+      [
+        "CVE-2026-151754",
+        "Unauthenticated command injection through log data and the web interface."
+      ]
+    ]
+  },
+  "actions": {
+    "heading": "Recommended Actions",
+    "columns": [
+      "Priority",
+      "Action"
+    ],
+    "rows": [
+      [
+        "Now",
+        "Restrict the web interface to trusted networks. Verify the automatically deployed patch and apply manually if absent. Inspect Barracuda indicators and contact support if compromise is suspected; patching does not remove persistence."
+      ]
+    ]
+  },
+  "references": "[CERT-In CIVN-2026-0618](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES01&VLCODE=CIVN-2026-0618); [vendor / primary](https://trust.barracuda.com/security/cve-2026-151754).",
+  "sources": "Prepared independently from CERT-In and the cited primary source. Verify vendor guidance for your deployment.",
+  "footer": {
+    "doc_title": "Barracuda Email Security Gateway",
+    "ref": "CIVN-2026-0618",
+    "date": "20 Dec 2026"
+  }
+}

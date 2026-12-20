@@ -1,0 +1,56 @@
+{
+  "title": "ExifTool metadata processing: Security Advisory",
+  "subtitle": "CIVN-2026-0615 | 2026-12-17 | 1 CVE",
+  "banner": {
+    "severity": "CRITICAL",
+    "risk": "MALICIOUS METADATA; CODE EXECUTION",
+    "fix": "Upgrade to 13.68"
+  },
+  "gist": "A malicious image or JSON file can cause arbitrary Perl code execution as the ExifTool process user when tags are copied or the Struct option is used. Remote impact depends on whether an application processes attacker-supplied files in a vulnerable workflow.",
+  "versions": {
+    "heading": "Affected Versions and Fixes",
+    "columns": [
+      "Scope",
+      "Versions and remediation"
+    ],
+    "rows": [
+      [
+        "Affected / fix",
+        "Image::ExifTool 13.20 through versions before 13.68 are affected. Upgrade to 13.68 or later, including bundled copies in applications and containers."
+      ]
+    ]
+  },
+  "cves": {
+    "heading": "Vulnerabilities",
+    "columns": [
+      "CVE",
+      "Details"
+    ],
+    "rows": [
+      [
+        "CVE-2026-151084",
+        "Unsafe evaluation of JSON metadata during tag copying or reads with Struct enabled (CWE-95)."
+      ]
+    ]
+  },
+  "actions": {
+    "heading": "Recommended Actions",
+    "columns": [
+      "Priority",
+      "Action"
+    ],
+    "rows": [
+      [
+        "Now",
+        "Check exiftool -ver and update bundled installations. Restrict untrusted file processing and isolate workers until upgraded. Review GitLab guidance if it uses an embedded ExifTool."
+      ]
+    ]
+  },
+  "references": "[CERT-In CIVN-2026-0615](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES01&VLCODE=CIVN-2026-0615); [vendor / primary](https://cveawg.mitre.org/api/cve/CVE-2026-151084).",
+  "sources": "Prepared independently from CERT-In and the cited primary source. Verify vendor guidance for your deployment.",
+  "footer": {
+    "doc_title": "ExifTool metadata processing",
+    "ref": "CIVN-2026-0615",
+    "date": "20 Dec 2026"
+  }
+}

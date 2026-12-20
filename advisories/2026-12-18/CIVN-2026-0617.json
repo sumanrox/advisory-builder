@@ -1,0 +1,56 @@
+{
+  "title": "Node.js JSON.parse: Security Advisory",
+  "subtitle": "CIVN-2026-0617 | 2026-12-18 | 1 CVE",
+  "banner": {
+    "severity": "CRITICAL",
+    "risk": "MALFORMED JSON; RCE / DOS",
+    "fix": "Upgrade Node.js 26"
+  },
+  "gist": "A V8 use-after-free can corrupt memory when malformed deeply nested JSON is parsed. A remote attacker able to send JSON can crash affected applications; the Node.js team reproduced code execution under specific conditions. Catching SyntaxError does not prevent memory corruption. CVSS 3.0 9.8 per CNA.",
+  "versions": {
+    "heading": "Affected Versions and Fixes",
+    "columns": [
+      "Scope",
+      "Versions and remediation"
+    ],
+    "rows": [
+      [
+        "Affected / fix",
+        "Node.js 26.x before 26.15.1: upgrade to 26.15.1 or later. Node.js 27 alpha through 27.0.0-alpha.0.3.0: upgrade to 27.0.0-alpha.0.4.0. Node.js 22 and 24 are unaffected."
+      ]
+    ]
+  },
+  "cves": {
+    "heading": "Vulnerabilities",
+    "columns": [
+      "CVE",
+      "Details"
+    ],
+    "rows": [
+      [
+        "CVE-2026-143945",
+        "V8 JSON parser use-after-free. RCE was demonstrated under specific application and environment conditions."
+      ]
+    ]
+  },
+  "actions": {
+    "heading": "Recommended Actions",
+    "columns": [
+      "Priority",
+      "Action"
+    ],
+    "rows": [
+      [
+        "Now",
+        "Run node --version, update runtimes and container images, then restart all Node.js processes. A reverse proxy is not a complete mitigation; monitor for anomalous crashes."
+      ]
+    ]
+  },
+  "references": "[CERT-In CIVN-2026-0617](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES01&VLCODE=CIVN-2026-0617); [vendor / primary](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability).",
+  "sources": "Prepared independently from CERT-In and the cited primary source. Verify vendor guidance for your deployment.",
+  "footer": {
+    "doc_title": "Node.js JSON.parse",
+    "ref": "CIVN-2026-0617",
+    "date": "20 Dec 2026"
+  }
+}

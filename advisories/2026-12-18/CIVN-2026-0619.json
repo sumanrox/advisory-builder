@@ -1,0 +1,120 @@
+{
+  "title": "Wireshark vulnerabilities: Security Advisory",
+  "subtitle": "CIVN-2026-0619 | 2026-12-18 | 17 CVEs",
+  "banner": {
+    "severity": "CRITICAL",
+    "risk": "MALICIOUS CAPTURES; DOS / CODE",
+    "fix": "5.0.1 or 4.6.11"
+  },
+  "gist": "Malicious packets or capture files can crash or hang Wireshark, exhaust resources, or leak Windows NTLM credentials. Code execution requires previewing an exported object. Wireshark reports no known exploits in the referenced bulletins. CERT-In rates this group Critical.",
+  "versions": {
+    "heading": "Affected Versions and Fixes",
+    "columns": [
+      "Scope",
+      "Versions and remediation"
+    ],
+    "rows": [
+      [
+        "Affected / fix",
+        "Wireshark 5.0.0 and 4.6.0 through 4.6.10: upgrade to 5.0.1 or 4.6.11, respectively, or later. CERT-In says versions prior to 5.0.1; vendor bulletins specify these affected ranges."
+      ]
+    ]
+  },
+  "cves": {
+    "heading": "Vulnerabilities",
+    "columns": [
+      "CVE",
+      "Details"
+    ],
+    "rows": [
+      [
+        "CVE-2026-152845",
+        "XMPP memory leak"
+      ],
+      [
+        "CVE-2026-152844",
+        "TCPCL crash"
+      ],
+      [
+        "CVE-2026-152843",
+        "Multiple dissector crashes"
+      ],
+      [
+        "CVE-2026-152842",
+        "Multiple dissector hangs and memory leaks"
+      ],
+      [
+        "CVE-2026-152841",
+        "TTL parser memory exhaustion"
+      ],
+      [
+        "CVE-2026-152840",
+        "Multiple dissector crashes"
+      ],
+      [
+        "CVE-2026-152839",
+        "Multiple dissector crashes"
+      ],
+      [
+        "CVE-2026-152838",
+        "Multiple dissector crashes and loops"
+      ],
+      [
+        "CVE-2026-152836",
+        "Multiple dissector memory exhaustion"
+      ],
+      [
+        "CVE-2026-152837",
+        "Multiple dissector crashes"
+      ],
+      [
+        "CVE-2026-152830",
+        "Multiple dissector crashes"
+      ],
+      [
+        "CVE-2026-152834",
+        "ESP dissector crash"
+      ],
+      [
+        "CVE-2026-152835",
+        "Multiple dissector infinite loops"
+      ],
+      [
+        "CVE-2026-152833",
+        "SPDY and IMF dissector crashes"
+      ],
+      [
+        "CVE-2026-152832",
+        "SMPP infinite loop"
+      ],
+      [
+        "CVE-2026-152831",
+        "Export Objects preview can execute code"
+      ],
+      [
+        "CVE-2026-153957",
+        "Capture File Properties may leak NTLM credentials on Windows"
+      ]
+    ]
+  },
+  "actions": {
+    "heading": "Recommended Actions",
+    "columns": [
+      "Priority",
+      "Action"
+    ],
+    "rows": [
+      [
+        "Now",
+        "Check Help > About Wireshark or wireshark --version. Upgrade installations and packaged copies. Avoid previewing untrusted exported objects; inspect untrusted captures in an isolated environment."
+      ]
+    ]
+  },
+  "references": "[CERT-In CIVN-2026-0619](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES01&VLCODE=CIVN-2026-0619); [vendor / primary](https://www.wireshark.org/security/).",
+  "sources": "Prepared independently from CERT-In and the cited primary source. Verify vendor guidance for your deployment.",
+  "footer": {
+    "doc_title": "Wireshark vulnerabilities",
+    "ref": "CIVN-2026-0619",
+    "date": "20 Dec 2026"
+  }
+}
