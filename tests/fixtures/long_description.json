@@ -1,0 +1,55 @@
+{
+  "_fixture": "synthetic stress test: long names, long descriptions, special chars, many rows",
+  "title": "SuperLongProductName Enterprise Data Integration Platform: Multiple Critical Vulnerabilities incl. RCE & SSRF: Advisory",
+  "subtitle": "CERT-In CIVN-TEST-0003 (Critical), 30 Mar 2026 | SuperLongProductName EDIP 12.0.0-rc4 through 12.4.11-patch3 & LTS 11.x | 8 CVEs",
+  "banner": {
+    "severity": "CRITICAL",
+    "risk": "UNAUTH RCE + SSRF -> CLOUD METADATA",
+    "fix": "12.4.12 / 11.8.9-lts"
+  },
+  "gist": "SuperLongProductName fixed **eight vulnerabilities** across its Enterprise Data Integration Platform. The most severe chains an unauthenticated template-injection flaw in the `/api/v2/transform?expr=${...}` endpoint into **remote code execution**; a separate SSRF in the connector proxy reaches `http://169.254.169.254/latest/meta-data/` and can expose **cloud IAM credentials**. Others include an out-of-bounds write in the CSV parser, insecure deserialization of Java objects (`ObjectInputStream`), and path traversal via `../../` in the file-upload name. Unicode handling is affected too: filenames such as `naïve-café-éè.csv` and right-to-left overrides were mishandled. Every supported platform (Linux/x86-64, Linux/arm64, Windows Server) is affected. No confirmed exploitation; a public PoC exists for the template-injection flaw.",
+  "versions": {
+    "heading": "Affected and Fixed Versions",
+    "columns": ["Branch", "Fixed in", "Branch", "Fixed in"],
+    "rows": [
+      ["**12.4.x (current)**", "**12.4.12**", "11.8.x LTS", "11.8.9-lts"],
+      ["12.3.x", "12.4.12 (no 12.3 patch)", "11.6.x LTS", "11.8.9-lts (upgrade)"],
+      ["12.0.0-rc4 - 12.2.x", "12.4.12", "<= 11.5 LTS", "**End of life; no fix**"],
+      ["Docker `superlong/edip:12`", "Rebuild from `12.4.12`", "Helm chart `edip-11`", "`11.8.9-lts`"]
+    ],
+    "note": "Container and Helm distributions lag upstream by up to 48h. Distro packages (RHEL, Debian) backport under their own version numbers; a lower visible version does not mean unpatched. Verify against the vendor's fixed-version table."
+  },
+  "cves": {
+    "heading": "The Eight CVEs",
+    "columns": ["CVE", "Flaw (trigger)", "Impact"],
+    "rows": [
+      ["CVE-2026-0010", "Server-side template injection in the transform expression parser; user input in `expr=${...}` is evaluated with full method access. Trigger: single unauthenticated POST to `/api/v2/transform`. CVSS 9.8.", "**Unauthenticated remote code execution**"],
+      ["CVE-2026-0011", "SSRF in the connector proxy: the `targetUrl` parameter is fetched without allow-listing. Trigger: authenticated request to `/api/v2/connector/test`. Reaches link-local `169.254.169.254`. CVSS 8.6.", "SSRF; cloud IAM credential theft"],
+      ["CVE-2026-0012", "Out-of-bounds write parsing CSV rows wider than 64 KiB. Trigger: import of a crafted CSV. CVSS 7.8.", "Heap overflow; possible RCE"],
+      ["CVE-2026-0013", "Insecure deserialization of Java objects via `ObjectInputStream` on the clustering port. Trigger: crafted packet to TCP/7800. CVSS 9.0.", "Remote code execution"],
+      ["CVE-2026-0014", "Path traversal in upload filename handling (`../../`). Trigger: multipart upload with crafted name. CVSS 7.5.", "Arbitrary file write"],
+      ["CVE-2026-0015", "Reflected XSS in the job-status view `name` parameter. Trigger: victim opens a crafted link. CVSS 6.1.", "Session theft"],
+      ["CVE-2026-0016", "Missing authorization on the metrics endpoint exposes connection strings. Trigger: unauthenticated GET `/internal/metrics`. CVSS 5.3.", "Information disclosure"],
+      ["CVE-2026-0017", "Use-after-free in the websocket handler on abrupt disconnect. Trigger: malformed close frame. CVSS 7.0.", "Crash / possible RCE"]
+    ]
+  },
+  "actions": {
+    "heading": "What To Do",
+    "columns": ["When", "Actions"],
+    "rows": [
+      ["Now", "Upgrade to 12.4.12 (current) or 11.8.9-lts. Rebuild all container images and redeploy Helm releases. Retire any deployment <= 11.5 LTS - no fix exists."],
+      ["Administrators", "If immediate patching is impossible, block `/api/v2/transform` and `/internal/metrics` at the reverse proxy; restrict the clustering port TCP/7800 to the cluster subnet; disable the connector proxy."],
+      ["Infrastructure / CI", "Rotate any cloud IAM credentials reachable from the connector proxy host (SSRF to metadata). Rebuild CI images that bundle EDIP."],
+      ["Detect", "Alert on `${` in `/api/v2/transform` request bodies; outbound requests to `169.254.169.254`; deserialization errors on TCP/7800; `../` in upload filenames."],
+      ["If compromised", "Isolate the host; rotate cloud IAM and database credentials; review job history and uploaded files; report under applicable obligations."]
+    ]
+  },
+  "references": "CERT-In CIVN-TEST-0003; SuperLongProductName Security Advisory SLP-SA-2026-0003; CVE records CVE-2026-0010..0017 (cve.org); NVD entries; OSV; public PoC repository (indexed).",
+  "sources": "CERT-In CIVN-TEST-0003; vendor advisory SLP-SA-2026-0003; NVD; OSV. CVSS values as published by the vendor CNA; NVD base scores may differ.",
+  "footer": {
+    "doc_title": "Advisory: SuperLongProductName EDIP Multiple Vulns",
+    "ref": "CERT-In CIVN-TEST-0003",
+    "tlp": "TLP:CLEAR",
+    "date": "30 Mar 2026"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "_fixture": "synthetic single-CVE test data; not a real advisory",
+  "title": "Acme Widget Server: Auth Bypass: Advisory",
+  "subtitle": "CERT-In CIVN-TEST-0001 (High), 01 Jan 2026 | Acme Widget Server 4.x | 1 CVE",
+  "banner": {
+    "severity": "HIGH",
+    "risk": "PRE-AUTH ADMIN ACCESS",
+    "fix": "4.2.7"
+  },
+  "gist": "A single authentication-bypass flaw in Acme Widget Server lets an unauthenticated client reach administrative endpoints by supplying a crafted session cookie. Trigger: any HTTP request to `/admin/*` with a forged `role=admin` claim that the server fails to verify. Impact is full administrative control of the appliance. Fixed in 4.2.7; no workaround is documented. No public exploitation reported.",
+  "versions": {
+    "heading": "Affected and Fixed Versions",
+    "columns": ["Branch", "Fixed in"],
+    "rows": [
+      ["**4.0.x - 4.2.6**", "**4.2.7**"],
+      ["3.x", "End of life; upgrade to 4.2.7"]
+    ],
+    "note": "Appliance and container distributions share the same version numbering."
+  },
+  "cves": {
+    "heading": "The CVE",
+    "columns": ["CVE", "Flaw (trigger)", "Impact"],
+    "rows": [
+      ["CVE-2026-0001", "Server trusts a client-supplied `role` claim in the session cookie without server-side verification. Trigger: request to `/admin/*` with a forged `role=admin` cookie.", "**Authentication bypass; full admin access**"]
+    ]
+  },
+  "actions": {
+    "heading": "What To Do",
+    "columns": ["When", "Actions"],
+    "rows": [
+      ["Now", "Upgrade to Acme Widget Server 4.2.7. Appliances older than 4.0 are end of life and must be migrated."],
+      ["Detect", "Review access logs for `/admin/*` requests from unauthenticated sessions; alert on `role=admin` cookies not issued by the login flow."]
+    ]
+  },
+  "references": "[CERT-In CIVN-TEST-0001](https://www.cert-in.org.in/); Acme Security Advisory ACME-SA-2026-01; [CVE-2026-0001](https://www.cve.org/CVERecord?id=CVE-2026-0001).",
+  "sources": "CERT-In CIVN-TEST-0001; vendor advisory.",
+  "footer": {
+    "doc_title": "Advisory: Acme Widget Server Auth Bypass",
+    "ref": "CERT-In CIVN-TEST-0001",
+    "date": "01 Jan 2026"
+  }
+}

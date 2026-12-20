@@ -1,0 +1,44 @@
+{
+  "_fixture": "synthetic test data: no CVSS, no fix, one item without a CVE id",
+  "title": "LegacyCtl ICS Firmware: Unpatched Flaws: Advisory",
+  "subtitle": "CERT-In CIVN-TEST-0002 (Medium), 15 Feb 2026 | LegacyCtl PLC firmware <= 1.9 | 2 issues",
+  "banner": {
+    "severity": "MEDIUM",
+    "risk": "NO VENDOR FIX; NETWORK EXPOSURE",
+    "fix": "None available - mitigate"
+  },
+  "gist": "Two issues affect LegacyCtl PLC firmware. The vendor has confirmed both but has **not released a fix**; the product line is approaching end of support. One issue has a CVE; the second was disclosed without an assigned identifier. Both require network reachability to the device's management interface. No CVSS scores have been published by any authoritative source. No public PoC or exploitation reported in the sources reviewed.",
+  "versions": {
+    "heading": "Affected and Fixed Versions",
+    "columns": ["Branch", "Fixed in"],
+    "rows": [
+      ["Firmware <= 1.9 (all models)", "**No fix released**"],
+      ["1.x management module", "No fix; vendor recommends network isolation"]
+    ],
+    "note": "Vendor advisory states a fix is 'under evaluation' with no committed date; treat as unpatched."
+  },
+  "cves": {
+    "heading": "The Issues",
+    "columns": ["CVE", "Flaw (trigger)", "Impact"],
+    "rows": [
+      ["CVE-2026-0002", "Hard-coded maintenance credential on the management interface. Trigger: network access to TCP/4840. No CVSS published.", "Authentication bypass"],
+      ["No CVE assigned (LegacyCtl web UI)", "Reflected cross-site scripting in the diagnostics page `q` parameter. Trigger: operator opens a crafted link. No CVSS published.", "Session theft in operator browser"]
+    ]
+  },
+  "actions": {
+    "heading": "What To Do",
+    "columns": ["When", "Actions"],
+    "rows": [
+      ["Now", "There is no vendor patch. Isolate affected PLCs on a dedicated OT segment; block TCP/4840 from IT and remote networks; allow management only from a jump host."],
+      ["Detect", "Monitor for logins using the maintenance account and for diagnostics-page requests containing script payloads."],
+      ["Plan", "Engage the vendor for a fix timeline and budget migration off the <=1.9 line."]
+    ]
+  },
+  "references": "CERT-In CIVN-TEST-0002; LegacyCtl PSIRT bulletin LGC-2026-002; CVE-2026-0002 (cve.org).",
+  "sources": "CERT-In CIVN-TEST-0002; vendor PSIRT bulletin. No CVSS located in any authoritative source as of preparation date.",
+  "footer": {
+    "doc_title": "Advisory: LegacyCtl ICS Firmware",
+    "ref": "CERT-In CIVN-TEST-0002",
+    "date": "15 Feb 2026"
+  }
+}

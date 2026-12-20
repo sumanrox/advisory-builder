@@ -1,0 +1,53 @@
+{
+  "title": "Git: Six Vulnerabilities incl. RCE: Advisory Gist",
+  "subtitle": "CERT-In CIVN-2026-0552 (Critical), 16 Nov 2026 | Git 2.56.1 and maintenance releases, 10 Nov 2026 | 6 CVEs",
+  "banner": {
+    "severity": "CRITICAL",
+    "risk": "RCE VIA RECURSIVE CLONE; FORGE RISK",
+    "fix": "2.56.1 / 2.55.1 ... 2.50.2"
+  },
+  "gist_heading": "Gist",
+  "gist": "The Git project fixed **six vulnerabilities** on 10 November 2026. The worst lets a malicious repository **run code on a developer's machine** during `git clone --recurse-submodules`; another lets a hostile server **write files outside the repository**; others corrupt memory during merges, patching and tag merges, and two `fast-import` options allowed **arbitrary file read / write**. Every platform is affected, and all Git versions back to **2.27.0**; versions older than 2.50 get **no fix**. Code-hosting platforms (forges) are exposed too, because a pushed branch can trigger the merge bug server-side. No exploitation reported; public PoC repositories are indexed for the merge bug.",
+  "versions": {
+    "heading": "Affected and Fixed Versions",
+    "columns": ["Branch", "Fixed in", "Branch", "Fixed in"],
+    "rows": [
+      ["**2.56.x**", "**2.56.1**", "2.52.x", "2.52.1"],
+      ["**2.55.x**", "2.55.1", "2.51.x", "2.51.3"],
+      ["**2.54.x**", "2.54.1", "2.50.x", "2.50.2"],
+      ["**2.53.x**", "2.53.1", "2.27 to 2.49", "**No fix; upgrade to a supported branch**"]
+    ],
+    "note": "Git for Windows 2.56.1 includes all six fixes. Check bundled copies too (GitHub Desktop, IDEs, CI runners, container images). Distro packages backport under their own version numbers."
+  },
+  "cves": {
+    "heading": "The Six CVEs",
+    "columns": ["CVE", "Flaw (trigger)", "Impact"],
+    "rows": [
+      ["CVE-2026-111760", "Path-length truncation (32-bit) lets a crafted tree overwrite a submodule's `.git` file with a symlink to malicious hooks / config. Trigger: `clone --recurse-submodules` of an attacker-controlled repo, even via an innocent-looking `.gitmodules`", "**Remote code execution**"],
+      ["CVE-2026-113408", "Server advertises HEAD as a symref like `refs/heads/../../../X` (protocol v2); a later commit writes outside `.git/refs`. Trigger: clone from a malicious server", "Path traversal / file write"],
+      ["CVE-2026-105437", "Integer overflow in three-way merge buffer size (huge `conflict-marker-size` + many conflicts). Trigger: merge, rebase, cherry-pick, `merge-tree`; forges doing server-side mergeability checks", "Heap corruption; RCE possible on GitLab (Gitaly). CVSS 7.5"],
+      ["CVE-2026-114467", "Stripping more than two GPG signatures overflows a fixed stack array. Trigger: `git merge` of a crafted tag, also on forges", "Stack corruption / DoS"],
+      ["CVE-2026-114469", "Binary patch size check bypass; delta inflates past 1 GiB. Trigger: `git apply` of an attacker patch", "Out-of-bounds read / crash"],
+      ["CVE-2026-114466", "`fast-import` rewrite-submodules features and `export-pack-edges` read / write arbitrary files. Trigger: untrusted fast-import streams. Now blocked unless `--allow-unsafe-features`", "Arbitrary file read / write"]
+    ]
+  },
+  "actions": {
+    "heading": "What To Do",
+    "columns": ["When", "Actions"],
+    "rows": [
+      ["Now", "Inventory Git everywhere: developer laptops, build servers, CI runners and images, self-hosted forges (GitLab, Gitea, Bitbucket Server). Check with `git --version`. Upgrade to the fixed release for your branch, or the distro's patched package; move anything older than 2.50 to a supported branch."],
+      ["Developers", "Until patched, do not use `--recurse-submodules` on repositories you do not trust; clone first, inspect `.gitmodules`, then init submodules. Avoid cloning from unknown servers; do not `git apply` or merge tags from untrusted sources."],
+      ["Forges / CI", "Patch the Git used by your forge (e.g. Gitaly). Interim for CVE-2026-105437: add `* conflict-marker-size=7` to each repository's `info/attributes`, or turn off server-side mergeability checks for untrusted repos. Rebuild CI images with fixed Git."],
+      ["Detect", "Unexpected Git crashes on forge or CI hosts; repositories with unusually large `conflict-marker-size` in `.gitattributes`; tags with many signatures; unexpected files appearing in repository roots after clones; new hooks in `.git/hooks` or submodule config."],
+      ["If compromised", "Isolate the host; rotate tokens and SSH keys on developer / CI machines (they often hold cloud and signing credentials); review recent pushes and builds; report to incident@cert-in.org.in within 6 hours (CERT-In Section 70B)."]
+    ]
+  },
+  "references": "CERT-In CIVN-2026-0552; GitHub Blog, Git security vulnerabilities announced; Git announcement (lore.kernel.org/git); oss-security post, 11 Nov 2026 (openwall.com); Git for Windows 2.56.1 release notes.",
+  "sources": "CERT-In CIVN-2026-0552 (copy supplied by user); Git project disclosure on oss-security (J. Schindelin, 11 Nov 2026); OSV / OffSeq records. Verify fixed versions in your distribution's advisory.",
+  "footer": {
+    "doc_title": "Advisory Gist: Git: Six Vulnerabilities incl. RCE",
+    "ref": "CERT-In CIVN-2026-0552",
+    "tlp": "TLP:CLEAR",
+    "date": "16 Nov 2026"
+  }
+}
