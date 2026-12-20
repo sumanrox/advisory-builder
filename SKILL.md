@@ -64,6 +64,16 @@ content audit returns **PASS** (phase 7 is a hard gate).
      folders) AND, within a multi-URL batch, the other items, for the same CVE(s)/advisory/
      root cause. If it is already built, **skip and say so** (offer to refresh the existing
      gist with any new primary detail) rather than producing a duplicate.
+   - **Recency gate (check right after dedup).** For every CVE, look up its **NVD publication
+     date** (`https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=<CVE>` → `published`;
+     cross-check the CNA `datePublished`). If the CVE is **not recent (older than ~2-3 days)**,
+     do **not** build an advisory for it: the team publishes off CVE-publication date, so an
+     older CVE has almost certainly already been covered internally and a new gist would
+     duplicate it. Key on the **CVE/NVD publish date, not the source's own date** - CERT-In
+     routinely re-notes old CVEs, and The Hacker News sometimes does too, so the CIVN note date
+     or article date is not a recency signal. Report each skipped CVE with its NVD date.
+     Exception to raise with the user (do not decide alone): a CVE that is old in NVD but was
+     **just added to CISA KEV / newly exploited** may still be advisory-worthy as a new event.
    - For a CERT-In URL, still confirm it is genuine (host under `cert-in.org.in`, a CIVN/CIAD
      id, or an authenticated official document); reject lookalike domains and unauthenticated
      mirrors as *authoritative*. See `references/research-and-source-validation.md` → "URL
@@ -133,9 +143,10 @@ content audit returns **PASS** (phase 7 is a hard gate).
    `references/technical-editorial-guidelines.md` and retry; if a large advisory genuinely
    cannot be made accurate *and* legible on one page, report that honestly (Case 17). Exit
    2 = schema error; exit 4 = engine error (Case 22, never deliver a corrupt/empty PDF).
-   - **Output location:** write to a **dated folder by the advisory's date**:
-     `~/Advisory/gists/<YYYY-MM-DD>/<Vendor>_<Product>_<CVE-or-ref>.pdf`. Put yesterday's
-     advisories in yesterday's folder and today's in today's; create the folder if absent.
+   - **Output location:** write to a **dated folder named for the generation date** (the day
+     you build, i.e. today): `~/Advisory/gists/<YYYY-MM-DD>/<Vendor>_<Product>_<CVE-or-ref>.pdf`.
+     Use today's date, **not** the advisory's issue date; create the folder if absent. (A whole
+     batch built today goes in today's folder even if the advisories were issued days earlier.)
    - The generator **auto-elides an over-long footer** so `doc_title`/`ref` can no longer run
      off the right edge, but still keep `footer.ref` short (e.g. the advisory id or one CVE),
      not a long CVE list - an elided footer is ugly, not a failure.
