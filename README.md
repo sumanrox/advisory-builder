@@ -10,6 +10,7 @@
 ![python](https://img.shields.io/badge/python-3.x-blue)
 ![output](https://img.shields.io/badge/output-single%20page%20A4%20PDF-informational)
 ![sources](https://img.shields.io/badge/sources-CERT--In%20%7C%20vendor%20%7C%20GHSA%20%7C%20CVE%20%7C%20news-orange)
+![license](https://img.shields.io/badge/license-MIT-green)
 
 </div>
 
@@ -128,3 +129,7 @@ Open [`samples/`](samples/) — real delivered gists, one per input type, plus o
 - ♻️ **Dedup** across prior builds and within a batch before building.
 
 > Full detail lives in [`SKILL.md`](SKILL.md) and [`references/`](references/).
+
+## License
+
+[MIT](LICENSE) © 2026 Suman Roy.
